@@ -20,57 +20,64 @@ import {
 } from "../layers/FutureShorelinesUncertainty.js";
 
 export function applyFutureState(map) {
-    const futureState = getFutureState();
-    const visible = futureState.scenario !== "None";
 
-    setFutureShorelineVisibility(
+  const futureState = getFutureState();
+  const visible = futureState.scenario !== "None";
+
+  // Update future shoreline layers
+  FUTURE_DATASETS.forEach(dataset => {
+
+    setFutureShorelineVisibility(map, dataset, visible);
+
+    if (!visible) return;
+
+    const selectedDataset = getFutureShorelineDataset({
+      ...futureState,
+      site: dataset.site,
+    });
+
+    if (selectedDataset) {
+
+      updateFutureShoreline(
         map,
-        FUTURE_DATASETS[0],
-        visible,
-    );
+        dataset,
+        selectedDataset,
+        futureState.year
+      );
 
-    setFutureUncertaintyVisibility(
+      updateFutureShorelineStyle(
         map,
-        FUTURE_UNCERTAINTY_DATASETS[0],
-        visible,
-    );
-
-    if (!visible) {
-        return;
+        dataset,
+        futureState.scenario
+      );
     }
+  });
 
-    const selectedFutureDataset =
-        getFutureShorelineDataset(futureState);
+  // Update future uncertainty layers
+  FUTURE_UNCERTAINTY_DATASETS.forEach(dataset => {
 
-    if (selectedFutureDataset) {
-        updateFutureShoreline(
-            map,
-            FUTURE_DATASETS[0],
-            selectedFutureDataset,
-            futureState.year,
-        );
+    setFutureUncertaintyVisibility(map, dataset, visible);
 
-        updateFutureShorelineStyle(
-            map,
-            FUTURE_DATASETS[0],
-            futureState.scenario,
-        );
+    if (!visible) return;
+
+    const selectedDataset = getFutureUncertaintyDataset({
+      ...futureState,
+      site: dataset.site,
+    });
+
+    if (selectedDataset) {
+
+      updateFutureUncertainty(
+        map,
+        dataset,
+        selectedDataset
+      );
+
+      updateFutureUncertaintyStyle(
+        map,
+        dataset,
+        futureState.scenario
+      );
     }
-
-    const selectedUncertaintyDataset =
-        getFutureUncertaintyDataset(futureState);
-
-    if (selectedUncertaintyDataset) {
-        updateFutureUncertainty(
-            map,
-            FUTURE_UNCERTAINTY_DATASETS[0],
-            selectedUncertaintyDataset,
-        );
-
-        updateFutureUncertaintyStyle(
-            map,
-            FUTURE_UNCERTAINTY_DATASETS[0],
-            futureState.scenario,
-        );
-    }
+  });
 }

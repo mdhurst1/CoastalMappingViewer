@@ -127,8 +127,13 @@ function registerMapEvents(map) {
     
     addTideGaugeLayer(map, TIDE_GAUGE_DATASET);
     
-    addFutureShorelineLayer(map, FUTURE_DATASETS[0], futureState.year);
-    addFutureUncertaintyLayer(map, FUTURE_UNCERTAINTY_DATASETS[0]);
+    FUTURE_DATASETS.forEach(dataset => {
+      addFutureShorelineLayer(map, dataset, futureState.year);
+    });
+
+    FUTURE_UNCERTAINTY_DATASETS.forEach(dataset => {
+      addFutureUncertaintyLayer(map, dataset);
+    });
     applyFutureState(map);
   });
 }

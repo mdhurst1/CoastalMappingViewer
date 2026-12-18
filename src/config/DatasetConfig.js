@@ -95,19 +95,26 @@ export const TRANSECTS_DATASETS = [
     id: "Transects",
     file: `${import.meta.env.BASE_URL}/CMT_output/Montrose_Transects.geojson`,
   }
+  {
+    id: "Transects",
+    file: `${import.meta.env.BASE_URL}/CMT_output/Cromarty_Transects.geojson`,
+  }
 ]
 
-export const FUTURE_DATASETS = [
-  {
-    id: "Future_Shoreline",
-  }
+export const FUTURE_SITES = [
+    "Montrose",
+    "Cromarty",
 ];
 
-export const FUTURE_UNCERTAINTY_DATASETS = [
-  {
-    id: "Future_Uncertainty",
-  }
-];
+export const FUTURE_DATASETS = FUTURE_SITES.map(site => ({
+    id: `Future_Shoreline_${site}`,
+    site: site,
+}));
+
+export const FUTURE_UNCERTAINTY_DATASETS = FUTURE_SITES.map(site => ({
+    id: `Future_Uncertainty_${site}`,
+    site: site,
+}));
 
 // get uncertainty file based on state attributes
 export const FUTURE_SCENARIO_FILE_CODES = {
@@ -116,45 +123,46 @@ export const FUTURE_SCENARIO_FILE_CODES = {
   RCP85: "RCP8",
 };
 
-// function to retrieve the future shoreline dataset based on scenario and indicator
+// Retrieve future shoreline dataset for a given site, scenario and indicator
 export function getFutureShorelineDataset({
+  site = "Montrose",
   scenario,
   indicator,
 }) {
 
-  const scenarioCode =
-    FUTURE_SCENARIO_FILE_CODES[scenario];
+  const scenarioCode = FUTURE_SCENARIO_FILE_CODES[scenario];
 
   if (!scenarioCode) {
     return null;
   }
 
   return {
-    id: "Future_Shoreline",
+    id: `Future_Shoreline_${site}`,
     file:
       `${import.meta.env.BASE_URL}/CMT_output/Future/` +
-      `Montrose_Future_${indicator}_${scenarioCode}_P50.geojson`,
+      `${site}_Future_${indicator}_${scenarioCode}_P50.geojson`,
   };
 }
 
-// function to retrieve the future uncertainty dataset based on scenario, indicator, and year
+
+// Retrieve future uncertainty dataset for a given site, scenario, indicator and year
 export function getFutureUncertaintyDataset({
+  site = "Montrose",
   scenario,
   indicator,
   year,
 }) {
 
-  const scenarioCode =
-    FUTURE_SCENARIO_FILE_CODES[scenario];
+  const scenarioCode = FUTURE_SCENARIO_FILE_CODES[scenario];
 
   if (!scenarioCode) {
     return null;
   }
 
   return {
-    id: "Future_Uncertainty",
+    id: `Future_Uncertainty_${site}`,
     file:
       `${import.meta.env.BASE_URL}/CMT_output/Future/` +
-      `Montrose_${indicator}_Uncertainty_${scenarioCode}_${year}.geojson`,
+      `${site}_${indicator}_Uncertainty_${scenarioCode}_${year}.geojson`,
   };
 }
