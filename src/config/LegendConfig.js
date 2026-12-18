@@ -38,5 +38,7 @@ export const LEGEND_ITEMS = [
     leftLabel: "Erosion",
     rightLabel: "Accretion",
     units: "m/yr",
+    noDataColour: "#999999",
+    noDataLabel: "No rate available",
   },
 ];

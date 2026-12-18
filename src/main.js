@@ -232,3 +232,4 @@ function handleSelectionPolygon(
  */
 
 const map = initialiseApplication();
+window.cmvMap = map;

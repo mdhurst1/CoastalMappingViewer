@@ -92,11 +92,11 @@ export const VEDGE_DATASETS = [
 
 export const TRANSECTS_DATASETS = [
   {
-    id: "Transects",
+    id: "Montrose_Transects",
     file: `${import.meta.env.BASE_URL}/CMT_output/Montrose_Transects.geojson`,
-  }
+  },
   {
-    id: "Transects",
+    id: "Cromarty_Transects",
     file: `${import.meta.env.BASE_URL}/CMT_output/Cromarty_Transects.geojson`,
   }
 ]

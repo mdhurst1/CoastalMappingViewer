@@ -120,6 +120,24 @@ export default class LegendControl {
 
       section.appendChild(directionLabels);
       }
+    
+    // Optional no-data symbol
+    if (item.noDataColour) {
+
+      const row = document.createElement("div");
+      row.className = "legend-symbol-row";
+
+      const symbol = document.createElement("span");
+      symbol.className = "legend-line-symbol";
+      symbol.style.borderTop = `2px solid ${item.noDataColour}`;
+
+      const label = document.createElement("span");
+      label.textContent = item.noDataLabel ?? "No data";
+
+      row.appendChild(symbol);
+      row.appendChild(label);
+      section.appendChild(row);
+    }
     return section;
   }
 
